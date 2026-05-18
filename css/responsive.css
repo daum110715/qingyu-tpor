@@ -116,6 +116,16 @@
   .hero    { padding-left: 72px; padding-right: 72px; }
   .hero__tape  { padding: 10px 72px; }
   .site-footer { padding: 48px 72px; }
+
+  /* 桌面端标签字号提升，改善可读性 */
+  .nav__links a { font-size: 11px; letter-spacing: .16em; }
+  .hero__eye-text { font-size: calc(11px * var(--fs-mul)); }
+  .tl__time { font-size: 11px; }
+  .tl__tag,
+  .ev__num,
+  .law__ref,
+  .s__label,
+  .s__num { font-size: calc(11px * var(--fs-mul)); }
 }
 
 /* ── 1440px —— 宽屏 PC ── */
@@ -133,9 +143,9 @@
   /* ── Hero 2-col 布局 ── */
   .hero {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.25fr 1fr;
     grid-template-rows: auto auto auto auto auto auto; /* 全部 auto，无 1fr 撑空 */
-    column-gap: 72px;
+    column-gap: 56px;
     min-height: unset;          /* PC 不需要强制 100svh 撑底 */
     padding-top: 120px;         /* nav 高度 + 视觉呼吸 */
     align-content: start;       /* 从顶部往下自然排 */
@@ -153,53 +163,44 @@
     align-self: auto;
   }
 
-  /* 右列：stats 占 row1-4，banner 在 row5，共同构成右侧数据区 */
+  /* 右列：stats 占 row1-4，纵向排列避免挤压 */
   .hero__stats {
     grid-column: 2; grid-row: 1 / 5;
     flex-direction: column;
     align-self: stretch;
-    justify-content: flex-end;
+    justify-content: center;
   }
   .stat {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
     border-right: none;
     border-bottom: 1px solid var(--c-line);
     padding: 16px 20px;
   }
   .stat:last-child { border-bottom: none; }
-  .stat__n { font-size: calc(20px * var(--fs-mul)); margin-bottom: 0; }
-  .stat__l { text-align: right; }
+  .stat__n { font-size: calc(20px * var(--fs-mul)); margin-bottom: 4px; }
+  .stat__l { text-align: left; }
 
-  /* banner(右) + tape(左) 并排在 row5，消掉左列空行 */
-  .hero__banner { grid-column: 2; grid-row: 5; }
+  /* tape 与 banner 分别横跨底部 */
   .hero__tape   {
-    grid-column: 1; grid-row: 5;
+    grid-column: 1 / -1; grid-row: 5;
     align-self: end;
-    padding-left: 0; padding-right: 0; /* 格子内不需要额外内边距 */
+    padding-left: 0; padding-right: 0;
   }
+  .hero__banner { grid-column: 1 / -1; grid-row: 6; }
 
-  /* ── 时间线：2 列，撑满宽度 ── */
+  /* ── 时间线：单栏，限制最大宽度 ── */
   .tl {
-    max-width: none;
-    column-count: 2;
-    column-gap: 56px;
-  }
-  .tl__track { display: none; }
-  .tl__item  { break-inside: avoid; }
-  .tl__item--hot .tl__content {
-    margin-left: 0;
-    padding-left: 16px;
+    max-width: 760px;
+    margin: 0 auto;
   }
 
-  /* ── 后续区：2 列 ── */
+  /* ── 后续区：单栏，限制最大宽度 ── */
   .aft {
-    max-width: none;
-    column-count: 2;
-    column-gap: 56px;
+    max-width: 700px;
+    margin: 0 auto;
   }
-  .aft__item { break-inside: avoid; }
 
   /* ── ev-grid 4 列 ── */
   .ev-grid { grid-template-columns: repeat(4, 1fr); }
