@@ -144,14 +144,21 @@
   top: 3px; left: 3px;
   width: 18px; height: 18px;
   border-radius: 50%;
-  background: var(--c-bg);
-  box-shadow: inset -8px -2px 0 0 var(--c-text);
-  transition: transform .4s cubic-bezier(.34,1.56,.64,1), background .3s, box-shadow .3s;
+  background: var(--c-text);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 14 14%22%3E%3Cpath d=%22M8 1.5a6 6 0 1 0 5 9.2A5 5 0 1 1 8 1.5z%22 fill=%22white%22/%3E%3C/svg%3E");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 14 14%22%3E%3Cpath d=%22M8 1.5a6 6 0 1 0 5 9.2A5 5 0 1 1 8 1.5z%22 fill=%22white%22/%3E%3C/svg%3E");
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1), mask-image .3s, -webkit-mask-image .3s;
 }
 .light .toggle__thumb {
   transform: translateX(24px);
-  background: var(--c-text);
-  box-shadow: none;
+  mask-image: none;
+  -webkit-mask-image: none;
 }
 
 /* flash overlay */
