@@ -130,8 +130,8 @@
 /* theme toggle */
 .toggle {
   width: 50px; height: 26px;
-  background: var(--c-bg4);
-  border: none;
+  background: transparent;
+  border: 1px solid var(--c-line2);
   border-radius: 13px;
   position: relative;
   overflow: hidden;
@@ -145,22 +145,19 @@
   width: 18px; height: 18px;
   border-radius: 50%;
   background: var(--c-text);
-  color: var(--c-bg);
   transition: transform .4s cubic-bezier(.34,1.56,.64,1);
-  display: flex; align-items: center; justify-content: center;
+}
+.toggle__thumb::after {
+  content: '';
+  position: absolute;
+  top: -1px; right: -4px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--c-bg);
+  transition: opacity .3s;
 }
 .light .toggle__thumb { transform: translateX(24px); }
-.toggle__moon,
-.toggle__sun {
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 10px;
-  transition: opacity .3s, transform .4s;
-}
-.toggle__moon              { opacity: 1; transform: scale(1); }
-.toggle__sun               { opacity: 0; transform: scale(.5) rotate(-90deg); }
-.light .toggle__moon       { opacity: 0; transform: scale(.5) rotate(90deg); }
-.light .toggle__sun        { opacity: 1; transform: scale(1) rotate(0deg); }
+.light .toggle__thumb::after { opacity: 0; }
 
 /* flash overlay */
 #flash {
