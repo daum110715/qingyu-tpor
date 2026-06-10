@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .bg   { fill: #06060b; }
+    .ring { stroke: #e03030; }
+    .bar  { stroke: #e03030; }
+    @media (prefers-color-scheme: light) {
+      .bg   { fill: #f4f1eb; }
+      .ring { stroke: #c01818; }
+      .bar  { stroke: #c01818; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="5"/>
+  <circle class="ring" cx="16" cy="16" r="8.5" fill="none" stroke-width="2.2"/>
+  <line  class="bar"  x1="10" y1="10" x2="22" y2="22" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

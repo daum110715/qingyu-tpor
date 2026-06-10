@@ -61,6 +61,7 @@
   padding: 4px 10px;
   border: 1px solid;
   line-height: 1.4;
+  border-radius: var(--r);
 }
 .badge--red   { color: var(--c-red);   border-color: var(--c-red2);   background: var(--c-red-a); }
 .badge--amber { color: var(--c-amber); border-color: var(--c-amber2); background: var(--c-amber-a); }
@@ -71,6 +72,8 @@
   background: var(--c-bg2);
   border: 1px solid var(--c-line);
   padding: 28px 24px;
+  border-radius: var(--r);
+  overflow: hidden;
   transition: var(--theme-t), border-color 0.25s;
 }
 .card:hover { border-color: var(--c-line2); }
@@ -83,6 +86,8 @@
   gap: var(--gap);
   background: var(--c-line);
   border: 1px solid var(--c-line);
+  border-radius: var(--r);
+  overflow: hidden;
 }
 .grid-3 {
   display: grid;
@@ -90,6 +95,8 @@
   gap: var(--gap);
   background: var(--c-line);
   border: 1px solid var(--c-line);
+  border-radius: var(--r);
+  overflow: hidden;
 }
 .grid-2 > *, .grid-3 > * {
   background: var(--c-bg);
@@ -157,7 +164,7 @@
   width: 200px;
   height: 2px;
   background: var(--c-bg3);
-  border-radius: 1px;
+  border-radius: 100px;
   overflow: hidden;
 }
 #loader-fill {

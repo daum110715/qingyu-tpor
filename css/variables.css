@@ -36,7 +36,7 @@
 
   /* spacing */
   --gap: 2px;
-  --r:   0px;
+  --r:   8px;
 
   /* transitions */
   --theme-t: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease;
@@ -44,21 +44,21 @@
 
 /* ── LIGHT MODE ── */
 .light {
-  --c-bg:    #f4f1eb;
-  --c-bg2:   #ece8e0;
-  --c-bg3:   #e4dfd5;
-  --c-bg4:   #d8d2c8;
+  --c-bg:    #f8f6f1;
+  --c-bg2:   #f1ede6;
+  --c-bg3:   #e9e5dc;
+  --c-bg4:   #dedad0;
   --c-red:   #c01818;
   --c-red2:  #8a0f0f;
-  --c-red-a: rgba(192,24,24,0.08);
+  --c-red-a: rgba(192,24,24,0.07);
   --c-amber: #b07010;
   --c-amber2:#7a4a00;
-  --c-amber-a: rgba(176,112,16,0.08);
+  --c-amber-a: rgba(176,112,16,0.07);
   --c-blue:  #1878c0;
-  --c-text:  #18160f;
-  --c-dim:   #504a40;
-  --c-faint: #9a9488;
-  --c-line:  rgba(0,0,0,0.08);
-  --c-line2: rgba(0,0,0,0.15);
-  --nav-bg:  rgba(244,241,235,0.94);
+  --c-text:  #201e17;
+  --c-dim:   #5c5648;
+  --c-faint: #9e9890;
+  --c-line:  rgba(0,0,0,0.06);
+  --c-line2: rgba(0,0,0,0.11);
+  --nav-bg:  rgba(248,246,241,0.95);
 }

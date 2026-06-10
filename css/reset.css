@@ -4,6 +4,39 @@
   padding: 0;
 }
 
+/* ── 主题切换：禁用过渡快照干扰 ── */
+html.disable-transitions,
+html.disable-transitions *,
+html.disable-transitions *::before,
+html.disable-transitions *::after { transition: none !important; }
+
+/* ── View Transitions API：Telegram 风格圆形扩散 ── */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* 切换到浅色：新画面从点击点向外圆形扩散 */
+html.light::view-transition-old(root) { z-index: 1; }
+html.light::view-transition-new(root) {
+  z-index: 9999;
+  animation: vt-expand .5s cubic-bezier(.2,1,.2,1) forwards;
+}
+
+/* 切换到深色：旧画面（浅色）从点击点向内收缩 */
+html:not(.light)::view-transition-old(root) {
+  z-index: 9999;
+  animation: vt-contract .5s cubic-bezier(.2,1,.2,1) forwards;
+}
+html:not(.light)::view-transition-new(root) { z-index: 1; }
+
+@keyframes vt-expand {
+  from { clip-path: circle(0px at var(--click-x, 90vw) var(--click-y, 40px)); }
+  to   { clip-path: circle(150vw at var(--click-x, 90vw) var(--click-y, 40px)); }
+}
+@keyframes vt-contract {
+  from { clip-path: circle(150vw at var(--click-x, 90vw) var(--click-y, 40px)); }
+  to   { clip-path: circle(0px at var(--click-x, 90vw) var(--click-y, 40px)); }
+}
+
 html {
   font-size: 16px;
   scroll-behavior: smooth;

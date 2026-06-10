@@ -21,7 +21,7 @@
 
 .nav__logo {
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: calc(11px * var(--fs-mul));
   letter-spacing: .12em;
   color: var(--c-dim);
   white-space: nowrap;
@@ -46,7 +46,7 @@
 .nav__links::-webkit-scrollbar { display: none; }
 .nav__links a {
   font-family: var(--f-mono);
-  font-size: 10px;
+  font-size: calc(10px * var(--fs-mul));
   letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--c-dim);
@@ -111,7 +111,7 @@
   align-items: center;
   gap: 7px;
   font-family: var(--f-mono);
-  font-size: 9px;
+  font-size: calc(9px * var(--fs-mul));
   letter-spacing: .18em;
   color: var(--c-faint);
 }
@@ -127,21 +127,23 @@
   50%      { opacity: .3; }
 }
 
-/* theme toggle */
+/* theme toggle — circular */
 .toggle {
-  width: 50px; height: 26px;
+  width: 36px; height: 36px;
   background: transparent;
   border: 1px solid var(--c-line2);
-  border-radius: 13px;
+  border-radius: 50%;
   position: relative;
   overflow: hidden;
   transition: var(--theme-t), box-shadow .3s;
   flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.toggle:hover { box-shadow: 0 0 10px var(--c-red-a); }
+.toggle:hover { box-shadow: 0 0 12px var(--c-red-a); }
 .toggle__thumb {
-  position: absolute;
-  top: 3px; left: 3px;
   width: 18px; height: 18px;
   border-radius: 50%;
   background: var(--c-dim);
@@ -153,24 +155,14 @@
   -webkit-mask-size: contain;
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
-  transition: transform .4s cubic-bezier(.34,1.56,.64,1), mask-image .3s, -webkit-mask-image .3s;
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1), mask-image .3s, -webkit-mask-image .3s, background .3s;
 }
 .light .toggle__thumb {
-  transform: translateX(24px);
+  transform: none;
   mask-image: none;
   -webkit-mask-image: none;
+  background: var(--c-amber);
 }
-
-/* flash overlay */
-#flash {
-  position: fixed; inset: 0;
-  pointer-events: none;
-  z-index: 9996;
-  opacity: 0;
-  background: var(--c-bg);
-  transition: opacity .12s;
-}
-#flash.on { opacity: .3; }
 
 /* ── 字号切换器 ── */
 .font-size-switcher {
@@ -187,7 +179,7 @@
   transition: color .2s;
   line-height: 1;
   font-family: var(--f-mono);
-  font-size: 10px;
+  font-size: calc(10px * var(--fs-mul));
   letter-spacing: .08em;
   padding: 0 0 3px;
   position: relative;

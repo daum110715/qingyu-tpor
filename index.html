@@ -6,6 +6,7 @@
 <title>清雨Tpor毁号事件 · 完整档案</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/variables.css">
 <link rel="stylesheet" href="css/reset.css">
 <link rel="stylesheet" href="css/components.css">
@@ -19,10 +20,31 @@
 </head>
 <body>
 
+<!-- ══ CELEBRATION SPLASH ══ -->
+<div id="splash" style="position:fixed;inset:0;z-index:99999;background:var(--c-bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;padding:24px;transition:opacity .5s,visibility .5s">
+  <div style="font-family:var(--f-mono);font-size:calc(10px * var(--fs-mul));color:var(--c-faint);letter-spacing:.3em;margin-bottom:10px">2026.06.10 · 事件终章</div>
+  <div style="font-family:var(--f-serif);font-weight:900;font-size:calc(clamp(28px,6vw,52px) * var(--fs-mul));color:var(--c-text);text-align:center;line-height:1.15;margin-bottom:6px">
+    清雨毁号事件<br><span style="color:var(--c-red)">终迎大结局</span>
+  </div>
+  <div style="width:32px;height:1px;background:var(--c-line2);margin:18px 0"></div>
+  <div style="font-size:calc(13px * var(--fs-mul));color:var(--c-dim);text-align:center;max-width:480px;line-height:1.85;margin-bottom:8px">
+    五月食伍于今日 <strong style="color:var(--c-text)">18:12</strong> 发布最终视频
+  </div>
+  <div style="font-size:calc(13px * var(--fs-mul));color:var(--c-dim);text-align:center;max-width:480px;line-height:1.85;margin-bottom:8px">
+    案件以<strong style="color:var(--c-red)">调解结案</strong>告终。三个月维权之路，标志着中国<strong style="color:var(--c-text)">虚拟财产保护</strong>领域一个里程碑事件的正式收官。
+  </div>
+  <div style="font-size:calc(12px * var(--fs-mul));color:var(--c-faint);text-align:center;max-width:460px;line-height:1.7;margin-bottom:28px">
+    "这是司法现状下我能追求的最好的结果了。"<br>— 五月食伍
+  </div>
+  <button id="splash-enter" style="padding:13px 42px;background:var(--c-red);color:#fff;border:none;font-family:var(--f-mono);font-size:calc(12px * var(--fs-mul));letter-spacing:.15em;cursor:pointer;border-radius:var(--r);transition:background .2s"
+    onmouseover="this.style.background='#ff3838'" onmouseout="this.style.background='var(--c-red)'">
+    进入档案 →
+  </button>
+  <div style="margin-top:20px;font-family:var(--f-mono);font-size:calc(9px * var(--fs-mul));color:var(--c-faint);letter-spacing:.08em">⛓ 源码已上链永久存档 · Arweave</div>
+</div>
+
 <!-- utils -->
 <div id="progress"></div>
-<div id="flash"></div>
-<div id="bgc-wrap"><canvas id="bgc"></canvas></div>
 <div class="noise"></div>
 
 <!-- loader -->
@@ -45,10 +67,7 @@
     <li><a href="#aft">后续</a></li>
   </ul>
   <div class="nav__right">
-    <div class="nav__status">
-      <span class="nav__dot"></span>
-      <span>LIVE ARCHIVE</span>
-    </div>
+
     <div class="font-size-switcher" id="font-switcher" role="group" aria-label="字号切换">
       <button class="fs-btn" data-size="small" aria-label="小字号">小</button>
       <button class="fs-btn" data-size="medium" aria-label="中字号">中</button>
@@ -62,18 +81,16 @@
 
 <!-- ══ HERO ══ -->
 <section class="hero" id="top">
-  <div class="hero__grid"></div>
-  <div class="hero__bar"></div>
 
   <div class="hero__eye ru" data-d="0">
     <span class="hero__eye-line"></span>
     <span class="hero__eye-text">CASE FILE · 2026.03.01 · BILIBILI · 《三角洲行动》</span>
   </div>
 
-  <div class="hero__badges ru" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px" data-d="0">
-    <span style="padding:4px 10px;background:var(--c-red-a);border:1px solid var(--c-red);color:var(--c-red);font-family:var(--f-mono);font-size:calc(11px * var(--fs-mul));letter-spacing:.05em">● 案件已移送浙江 · 民事诉讼已提起</span>
-    <span style="padding:4px 10px;background:rgba(255,180,0,.08);border:1px solid rgba(255,180,0,.4);color:rgba(255,180,0,.9);font-family:var(--f-mono);font-size:calc(11px * var(--fs-mul));letter-spacing:.05em">⚖ 司法程序推进中</span>
-    <span style="padding:4px 10px;background:rgba(255,255,255,.05);border:1px solid var(--c-line);color:var(--c-dim);font-family:var(--f-mono);font-size:calc(11px * var(--fs-mul));letter-spacing:.05em">↻ 持续更新</span>
+  <div class="hero__badges ru" data-d="0">
+    <span class="sbadge sbadge--red"><span class="nav__dot" style="flex-shrink:0"></span>事件大结局 · 调解结案</span>
+    <span class="sbadge sbadge--amber">⚖ 2026.06.10 正式收官</span>
+    <span class="sbadge sbadge--neutral">↻ 档案持续维护中</span>
   </div>
 
   <div class="hero__title-block">
@@ -101,10 +118,6 @@
     <div class="bn"><span class="bn__n">+15万</span><span class="bn__l">受害者因此事涨粉</span></div>
   </div>
 
-  <div class="hero__tape">
-    <span class="hero__tape-label">清雨Tpor.wtf · LIVE ARCHIVE · 2026</span>
-    <span class="hero__tape-dot"></span>
-  </div>
 </section>
 
 <!-- ══ 01 CHARACTERS ══ -->
@@ -134,13 +147,18 @@
         <li><span class="ck">主要游戏</span><span class="cv">《三角洲行动》</span></li>
         <li><span class="ck">粉丝量（事前）</span><span class="cv cv--r">约 40 万</span></li>
         <li><span class="ck">粉丝量（最低）</span><span class="cv cv--r">约 37 万（-3万）</span></li>
-        <li><span class="ck">粉丝量（当前）</span><span class="cv cv--r">约 39 万</span></li>
+        <li><span class="ck">粉丝量（当前）</span><span class="cv cv--r">约 38 万（封禁后回升）</span></li>
         <li><span class="ck">B站账号状态</span><span class="cv cv--r">■ 永久封禁</span></li>
         <li><span class="ck">直播生涯状态</span><span class="cv cv--r">已宣告退出直播赛道</span></li>
         <li><span class="ck">合作方状态</span><span class="cv cv--r">全部解约</span></li>
+        <li><span class="ck">封禁时间</span><span class="cv cv--r">2026年3月3日（事发不足48小时）</span></li>
+        <li><span class="ck">平台认证</span><span class="cv cv--r">「知名UP主」认证3月11日撤销，全员舰长同步退款</span></li>
+        <li><span class="ck">已知受害人数</span><span class="cv cv--r">至少3人公开现身（五月食伍·无规大湿·另一受害者）</span></li>
+        <li><span class="ck">惯犯手法</span><span class="cv cv--r">受害者顶号后仍反复登录，每次缩短10秒改密时限，蓄意剥夺控制权</span></li>
         <li><span class="ck">历史前科</span><span class="cv cv--r">2025年6月已有毁号记录</span></li>
         <li><span class="ck">OW黑历史</span><span class="cv cv--r">17%胜率源氏破防骂队友，与MZM语音对喷</span></li>
-        <li><span class="ck">永劫名言</span><span class="cv cv--r">"你们这些低端蝼蚁"</span></li>
+        <li><span class="ck">典型言论</span><span class="cv cv--r">「我知道是你的，我就是要毁啊」「退游吧」「不要把自己看得太重要了」</span></li>
+        <li><span class="ck">永劫名言</span><span class="cv cv--r">「你们这些低端蝼蚁」</span></li>
       </ul>
       <div class="char__verdict">主要责任方 · 涉嫌故意毁坏财物</div>
     </div>
@@ -166,12 +184,15 @@
       <div class="char__handle"><a href="https://space.bilibili.com/220831630" target="_blank" style="color:inherit;text-decoration:none">B站 @五月食伍 ↗</a></div>
       <div class="char__divider"></div>
       <ul class="char__data">
+        <li><span class="ck">事发日期</span><span class="cv">2026年3月1日凌晨（善意借号，毁号全程约30秒）</span></li>
         <li><span class="ck">粉丝牌等级</span><span class="cv cv--a">23 级（长期核心老粉）</span></li>
         <li><span class="ck">舰长状态</span><span class="cv cv--a">2月28日零点到期（已辟谣「过期数分钟」说法）</span></li>
         <li><span class="ck">游戏资龄</span><span class="cv">S1赛季起（逾一年）</span></li>
-        <li><span class="ck">当前粉丝数</span><span class="cv cv--a">超 +15 万</span></li>
+        <li><span class="ck">当前粉丝数</span><span class="cv cv--a">超 +28 万（事后持续增长）</span></li>
         <li><span class="ck">直接损失</span><span class="cv cv--a">绝版金红·AW弹·约1亿游戏币（估值约 ¥2,000+，绝版道具另计）</span></li>
-        <li><span class="ck">当前立场</span><span class="cv">案件已移送浙江，民事诉讼同步提起</span></li>
+        <li><span class="ck">法务支持</span><span class="cv cv--a">盼之App法务团队（3月4日正式介入，完成账号资产价值评估）</span></li>
+        <li><span class="ck">报案进展</span><span class="cv cv--a">3月13日上海受理→3月22日移送浙江→浙江嘉兴退回→再移回本地派出所；刑事立案仍在推进</span></li>
+        <li><span class="ck">联合维权</span><span class="cv cv--a">已联合"无规大湿"等其他受害者；明确拒绝和解，全部诉讼费用自担</span></li>
         <li><span class="ck">粉丝群</span><span class="cv">1080263866</span></li>
         <li><span class="ck">维权经验群</span><span class="cv">1090264190</span></li>
         <li><span class="ck">维权专栏</span><span class="cv">B站发布4篇事件进度汇报专栏</span></li>
@@ -562,10 +583,10 @@
       </div>
     </div>
 
-    <div class="tl__item ru" id="latest">
+    <div class="tl__item ru">
       <div class="tl__node"></div>
       <div class="tl__content">
-        <div class="tl__time">2026年4月27日 · 最新进展</div>
+        <div class="tl__time">2026年4月27日</div>
         <h3 class="tl__h">案件正式立案详情公布 · 管辖权移交协调中</h3>
         <p class="tl__body">五月食伍发布最新视频通报案件法律进展：<strong>案件已正式立案</strong>，并非传闻中的不了了之；上海警方已将案件<strong>移交至浙江警方</strong>，两地正就管辖权的适宜性进行沟通协调，尚未进入刑事审判或开庭环节。五月呼吁网友保持耐心，不信谣、不传谣。</p>
         <span class="tl__tag tag--law">法律进程</span>
@@ -579,6 +600,18 @@
         <h3 class="tl__h">「维权小课堂」第2期 · 立志打造「玩家维权中心」</h3>
         <p class="tl__body">五月食伍发布"维权小课堂"第2期，讲述另一个比清雨事件更快一步维权成功的案例。他坦言毁号事件让自己意外踏入自媒体赛道，但强调未来不打算只做"恰烂钱"的博主，希望将账号打造为<strong>"普通玩家的维权中心"</strong>，运用积累的法律经验和资源，帮助更多遭遇不公的玩家通过法律途径维权。</p>
         <span class="tl__tag tag--law">受害方更新</span>
+      </div>
+    </div>
+
+    <div class="tl__item tl__item--hot ru" id="latest">
+      <div class="tl__node tl__node--law"></div>
+      <div class="tl__content">
+        <div class="tl__time">2026年4月底 · 最新法律进展</div>
+        <h3 class="tl__h">浙江嘉兴退回案件 · 管辖权再度落回本地派出所</h3>
+        <p class="tl__body">五月食伍收到警方来电：案件已由上海移交至<strong>浙江嘉兴警方</strong>，但嘉兴方面<strong>以管辖权不符为由退回</strong>，案件再次被移送至五月食伍住所地的<strong>本地派出所</strong>。这意味着刑事立案之路因两地管辖权反复拉锯而进一步延长，维权周期存在不确定性。</p>
+        <p class="tl__body" style="margin-top:10px">与此同时，游戏交易平台出具的司法鉴定报告显示虚拟资产<strong>定损约3000余元</strong>，与受害者实际感受差距悬殊；正式法院评估需耗时约三个月，且评估机构若与平台存在利害关系，鉴定结果或不被法院采信。代理律师坦言案件办理难度较高。</p>
+        <span class="tl__tag tag--law">法律进程</span>
+        <span class="tl__tag tag--hot" style="margin-top:8px">管辖拉锯</span>
       </div>
     </div>
 
@@ -958,30 +991,35 @@
     <span class="s__label">联系</span>
     <span class="s__rule"></span>
   </div>
-  <h2 class="s__title ru">联系我们</h2>
+  <h2 class="s__title ru">联系我</h2>
   <div class="ru" style="max-width:560px">
     <p style="font-size:calc(14px * var(--fs-mul));color:var(--c-dim);line-height:1.9;margin-bottom:24px">
       如果你也是清雨Tpor毁号事件的受害者，或掌握相关证据，欢迎联系。
       同样欢迎补充事实信息、指出错误或提供更多资料。
     </p>
     <a href="mailto:mail@daum.pw" class="contact-link">
-      <span class="contact-label">邮件</span>
+      <span class="contact-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
       <span class="contact-addr">mail@daum.pw</span>
       <span class="contact-arrow">→</span>
     </a>
-    <a href="https://space.bilibili.com/3546731002202994" target="_blank" class="contact-link" style="margin-top:2px">
-      <span class="contact-label">B站</span>
+    <a href="https://space.bilibili.com/3546731002202994" target="_blank" class="contact-link">
+      <span class="contact-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10"/><rect width="20" height="14" x="2" y="3" rx="2"/></svg></span>
       <span class="contact-addr">daum12569</span>
       <span class="contact-arrow">→</span>
     </a>
-    <a href="https://github.com/daum110715/qingyu-tpor" target="_blank" class="contact-link" style="margin-top:2px">
-      <span class="contact-label">GitHub</span>
+    <a href="https://github.com/daum110715/qingyu-tpor" target="_blank" class="contact-link">
+      <span class="contact-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></span>
       <span class="contact-addr">daum110715/qingyu-tpor</span>
       <span class="contact-arrow">→</span>
     </a>
-    <a href="#" class="contact-link" style="margin-top:2px" onclick="navigator.clipboard.writeText('3998824676');this.querySelector('.contact-arrow').textContent='✓';setTimeout(()=>this.querySelector('.contact-arrow').textContent='→',1500);return false">
-      <span class="contact-label">QQ</span>
+    <a href="#" class="contact-link" onclick="navigator.clipboard.writeText('3998824676');this.querySelector('.contact-arrow').textContent='✓';setTimeout(()=>this.querySelector('.contact-arrow').textContent='→',1500);return false">
+      <span class="contact-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
       <span class="contact-addr">3998824676</span>
+      <span class="contact-arrow">→</span>
+    </a>
+    <a href="#" class="contact-link" onclick="navigator.clipboard.writeText('daum12569');this.querySelector('.contact-arrow').textContent='✓';setTimeout(()=>this.querySelector('.contact-arrow').textContent='→',1500);return false">
+      <span class="contact-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+      <span class="contact-addr">daum12569</span>
       <span class="contact-arrow">→</span>
     </a>
   </div>
@@ -1012,12 +1050,46 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  const splash = document.getElementById('splash');
+  const btn    = document.getElementById('splash-enter');
+  if (!splash || !btn) return;
+
+  const key = 'splash-seen-' + (document.documentElement.classList.contains('light') ? 'light' : 'dark');
+
+  function dismiss() {
+    splash.style.opacity = '0';
+    splash.style.visibility = 'hidden';
+    try { sessionStorage.setItem(key, '1'); } catch(e) {}
+    // trigger loader + hero-ready after splash leaves
+    setTimeout(() => {
+      // loader will run naturally; if loader already finished, hero-ready is safe to add
+      const hero = document.querySelector('.hero');
+      if (hero) hero.classList.add('hero-ready');
+    }, 400);
+  }
+
+  // Show splash every page load unless sessionStorage says skip
+  if (sessionStorage.getItem(key)) {
+    splash.remove();
+    return;
+  }
+
+  btn.addEventListener('click', dismiss);
+
+  // Also dismiss on Escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && splash.style.visibility !== 'hidden') dismiss();
+  });
+})();
+</script>
 <script src="js/loader.js"></script>
 <script src="js/theme.js"></script>
-<script src="js/canvas.js"></script>
 <script src="js/reveal.js"></script>
 <script src="js/counters.js"></script>
 <script src="js/interactions.js"></script>
+<script src="js/confetti.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"a56ff5e1ff5c4d97a969083330ffa7a3","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>

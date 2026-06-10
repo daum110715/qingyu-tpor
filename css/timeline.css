@@ -92,11 +92,16 @@
   font-size: calc(9px * var(--fs-mul));
   letter-spacing: .14em;
   text-transform: uppercase;
-  padding: 3px 9px;
+  padding: 3px 10px;
   margin-top: 10px;
   margin-bottom: 4px;
   border: 1px solid;
-  border-radius: 1px;
+  border-radius: 100px;
+}
+/* tag 紧跟日期（位于标题之前）时：缩小上间距、放大下间距 */
+.tl__time + .tl__tag {
+  margin-top: 3px;
+  margin-bottom: 12px;
 }
 .tag--bg  { color: var(--c-faint); border-color: var(--c-faint); }
 .tag--key { color: var(--c-blue);  border-color: #1a4a6a; background: rgba(74,176,240,.05); }

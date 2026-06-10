@@ -7,6 +7,8 @@
   gap: var(--gap);
   background: var(--c-line);
   border: 1px solid var(--c-line);
+  border-radius: var(--r);
+  overflow: hidden;
 }
 .q {
   background: var(--c-bg);
@@ -56,7 +58,7 @@
   padding: 10px 12px;
   background: rgba(184,134,11,.07);
   border: 1px solid rgba(184,134,11,.25);
-  border-radius: 2px;
+  border-radius: var(--r);
 }
 .q__warn-icon {
   font-size: 12px;
@@ -83,6 +85,8 @@ html:not(.light) .q__warn { background: rgba(184,134,11,.1); border-color: rgba(
   gap: var(--gap);
   background: var(--c-line);
   border: 1px solid var(--c-line);
+  border-radius: var(--r);
+  overflow: hidden;
 }
 .ev {
   background: var(--c-bg);
@@ -143,6 +147,8 @@ html:not(.light) .q__warn { background: rgba(184,134,11,.1); border-color: rgba(
   gap: var(--gap);
   background: var(--c-line);
   border: 1px solid var(--c-line);
+  border-radius: var(--r);
+  overflow: hidden;
   margin-bottom: 28px;
 }
 .law {
@@ -172,6 +178,7 @@ html:not(.light) .q__warn { background: rgba(184,134,11,.1); border-color: rgba(
   background: var(--c-red-a);
   margin-bottom: 16px;
   color: var(--c-text);
+  border-radius: 0 var(--r) var(--r) 0;
 }
 .law--amber .law__quote {
   border-left-color: var(--c-amber);
@@ -201,6 +208,8 @@ html:not(.light) .q__warn { background: rgba(184,134,11,.1); border-color: rgba(
   gap: var(--gap);
   background: var(--c-line);
   border: 1px solid var(--c-line);
+  border-radius: var(--r);
+  overflow: hidden;
   margin-bottom: 20px;
 }
 .resp__card {
@@ -239,6 +248,7 @@ html:not(.light) .q__warn { background: rgba(184,134,11,.1); border-color: rgba(
   border: 1px solid var(--c-line);
   background: var(--c-bg3);
   padding: 22px 22px;
+  border-radius: var(--r);
 }
 .gray-box__label {
   font-family: var(--f-mono);
@@ -263,6 +273,8 @@ html:not(.light) .q__warn { background: rgba(184,134,11,.1); border-color: rgba(
   gap: var(--gap);
   background: var(--c-line);
   border: 1px solid var(--c-line);
+  border-radius: var(--r);
+  overflow: hidden;
 }
 .ed {
   background: var(--c-bg2);
@@ -294,6 +306,7 @@ html:not(.light) .q__warn { background: rgba(184,134,11,.1); border-color: rgba(
   background: var(--c-red);
   border: 1px solid var(--c-red);
   margin-bottom: 14px;
+  border-radius: var(--r);
 }
 .ed__h {
   font-family: var(--f-serif);
@@ -316,6 +329,8 @@ html:not(.light) .q__warn { background: rgba(184,134,11,.1); border-color: rgba(
   gap: 1px;
   background: var(--c-line);
   border: 1px solid var(--c-line);
+  border-radius: var(--r);
+  overflow: hidden;
   margin: 22px 0;
 }
 .vd {
@@ -467,6 +482,7 @@ html:not(.light) .q__warn { background: rgba(184,134,11,.1); border-color: rgba(
   padding: 3px 8px;
   letter-spacing: .1em;
   flex-shrink: 0;
+  border-radius: var(--r);
 }
 .ref-link span:last-child {
   margin-left: auto;
@@ -510,27 +526,27 @@ html:not(.light) .q__warn { background: rgba(184,134,11,.1); border-color: rgba(
 
 /* ── CONTACT LINK ── */
 .contact-link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px 20px;
+  gap: 14px;
+  padding: 20px 24px;
   border: 1px solid var(--c-line);
   background: var(--c-bg2);
   text-decoration: none;
+  border-radius: var(--r);
   transition: border-color .25s, background .25s;
-  max-width: 100%;
 }
+.contact-link + .contact-link { margin-top: 10px; }
 .contact-link:hover {
   border-color: var(--c-line2);
   background: var(--c-red-a);
 }
 .contact-label {
-  font-family: var(--f-mono);
-  font-size: calc(9px * var(--fs-mul));
-  letter-spacing: .22em;
   color: var(--c-red);
-  text-transform: uppercase;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  width: 22px;
 }
 .contact-addr {
   font-family: var(--f-mono);
