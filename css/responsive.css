@@ -55,10 +55,11 @@
     justify-content: center;    /* 链接整体居中 */
     width: auto; gap: 20px; padding: 0;
   }
-  .nav__right  { order: 3; margin-left: 0; } /* 取消 auto-push，靠 flex 自然右对齐 */
+  .nav__right  { order: 3; margin-left: auto; flex-shrink: 0; }
   .nav__status { display: flex; }
   .nav         { padding: 20px 56px; flex-wrap: nowrap; }
   .nav.stuck   { padding: 12px 56px; }
+  .splash-theme-btn { top: 20px; right: 56px; }
 
   /* hero content pushed to bottom of viewport */
   .hero {
@@ -115,6 +116,7 @@
   .verdict { padding: 120px 72px; }
   .nav         { padding: 22px 72px; }
   .nav.stuck   { padding: 13px 72px; }
+  .splash-theme-btn { top: 22px; right: 72px; }
   .hero    { padding-left: 72px; padding-right: 72px; }
   .hero__tape  { padding: 10px 72px; }
   .site-footer { padding: 48px 72px; }
@@ -138,6 +140,7 @@
   .verdict   { padding: 130px 96px; }
   .nav       { padding: 24px 96px; }
   .nav.stuck { padding: 14px 96px; }
+  .splash-theme-btn { top: 24px; right: 96px; }
   .hero      { padding-left: 96px; padding-right: 96px; }
   .hero__tape      { padding: 10px 96px; }
   .site-footer     { padding: 56px 96px; }
@@ -222,6 +225,10 @@
   .verdict   { padding: 140px clamp(96px, 8vw, 200px); }
   .nav       { padding: 26px  clamp(96px, 8vw, 200px); }
   .nav.stuck { padding: 15px  clamp(96px, 8vw, 200px); }
+  .splash-theme-btn {
+    top: 26px;
+    right: clamp(96px, 8vw, 200px);
+  }
   .hero      { padding-left:  clamp(96px, 8vw, 200px);
                padding-right: clamp(96px, 8vw, 200px); }
   .hero__tape  { padding: 10px clamp(96px, 8vw, 200px); }

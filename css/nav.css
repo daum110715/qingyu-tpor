@@ -74,6 +74,7 @@
   order: 2;
   margin-left: auto;
   flex-shrink: 0;
+  align-self: flex-start;
 }
 
 /* ══ 横版手机（landscape phone）：单行，logo | links滚动 | toggle ══ */
@@ -101,8 +102,10 @@
   }
   .nav__right {
     order: 3;
-    margin-left: 12px;
+    margin-left: auto;
+    align-self: center;
   }
+  .splash-theme-btn { top: 5px; }
 }
 
 /* status dot */
@@ -126,6 +129,17 @@
   0%,100% { opacity: 1; }
   50%      { opacity: .3; }
 }
+
+/* splash 主题按钮：与 nav 右上角对齐，置于内容层之上 */
+.splash-theme-btn {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  z-index: 10;
+  opacity: .55;
+  pointer-events: auto;
+}
+.splash-theme-btn:hover { opacity: 1; }
 
 /* theme toggle — circular */
 .toggle {
