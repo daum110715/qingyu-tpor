@@ -68,7 +68,7 @@ npx serve .
 | 邮件 | mail@daum.pw |
 | B站 | daum12569 |
 | 微信 | daum12569 |
-| QQ | 3998824676 |
+| QQ | 3998824676 / 2470293966 |
 | GitHub Issues | [提交](https://github.com/daum110715/qingyu-tpor/issues) |
 
 ## 存档
