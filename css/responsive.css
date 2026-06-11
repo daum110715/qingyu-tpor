@@ -53,7 +53,7 @@
     display: flex; order: 2;
     flex: 1;                    /* 撑满中间空间 */
     justify-content: center;    /* 链接整体居中 */
-    width: auto; gap: 28px; padding: 0;
+    width: auto; gap: 20px; padding: 0;
   }
   .nav__right  { order: 3; margin-left: 0; } /* 取消 auto-push，靠 flex 自然右对齐 */
   .nav__status { display: flex; }
