@@ -18,7 +18,11 @@
     pct.textContent = '100%';
     setTimeout(() => {
       el.classList.add('out');
-      document.querySelector('.hero')?.classList.add('hero-ready');
+      if (typeof window.__onLoaderDone === 'function') {
+        window.__onLoaderDone();
+      } else {
+        document.querySelector('.hero')?.classList.add('hero-ready');
+      }
     }, 260);
   };
 
