@@ -1,14 +1,16 @@
 /* ── TIMELINE ── */
 .tl {
+  --tl-rail: 22px;
   position: relative;
-  padding-left: 32px;
   max-width: 760px;
 }
 
-/* vertical track */
+/* vertical track — 与节点列中线重合 */
 .tl__track {
   position: absolute;
-  left: 5px; top: 12px; bottom: 12px;
+  left: calc(var(--tl-rail) / 2 - 0.5px);
+  top: 12px;
+  bottom: 12px;
   width: 1px;
   background: linear-gradient(to bottom, var(--c-red), rgba(232,160,32,.3), transparent);
   transform-origin: top;
@@ -19,19 +21,25 @@
 
 /* item */
 .tl__item {
-  position: relative;
+  display: grid;
+  grid-template-columns: var(--tl-rail) 1fr;
+  column-gap: 10px;
+  align-items: start;
   margin-bottom: 44px;
 }
 .tl__item:last-child { margin-bottom: 0; }
 
 /* node */
 .tl__node {
-  position: absolute;
-  left: -30px; top: 4px;
-  width: 10px; height: 10px;
+  position: relative;
+  justify-self: center;
+  width: 10px;
+  height: 10px;
+  margin-top: 3px;
   border-radius: 50%;
   border: 2px solid var(--c-faint);
   background: var(--c-bg);
+  flex-shrink: 0;
 }
 .tl__node--hot {
   border-color: var(--c-red);
