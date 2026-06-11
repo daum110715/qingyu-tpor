@@ -264,6 +264,37 @@ html:not(.light) .q__warn { background: rgba(184,134,11,.1); border-color: rgba(
 }
 .gray-box__body strong { color: var(--c-text); font-weight: 500; }
 
+.loss-list {
+  margin-top: 4px;
+  padding: 16px 18px;
+}
+.loss-list__hd {
+  font-family: var(--f-mono);
+  font-size: calc(9px * var(--fs-mul));
+  color: var(--c-faint);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.loss-list__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 6px 16px;
+  font-size: calc(12px * var(--fs-mul));
+  color: var(--c-dim);
+  line-height: 1.7;
+}
+.loss-list__grid strong { color: var(--c-text); font-weight: 500; }
+.loss-list__note {
+  font-size: calc(11px * var(--fs-mul));
+  color: var(--c-faint);
+  line-height: 1.7;
+  margin-top: 12px;
+  border-top: 1px solid var(--c-line);
+  padding-top: 10px;
+}
+.loss-list__note strong { color: var(--c-amber); font-weight: 500; }
+
 /* ══════════════════════════════════════════════
    EDITORIAL / HATS
 ══════════════════════════════════════════════ */
