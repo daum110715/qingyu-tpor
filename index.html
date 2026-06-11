@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>清雨Tpor毁号事件 · 完整档案</title>
+<!-- 主题初始化：在 CSS 渲染前应用，防止深色闪烁 -->
+<script>try{if(localStorage.getItem('theme')!=='dark')document.documentElement.classList.add('light');}catch(e){document.documentElement.classList.add('light');}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -21,26 +23,73 @@
 <body>
 
 <!-- ══ CELEBRATION SPLASH ══ -->
-<div id="splash" style="position:fixed;inset:0;z-index:99999;background:var(--c-bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;padding:24px;transition:opacity .5s,visibility .5s">
-  <div style="font-family:var(--f-mono);font-size:calc(10px * var(--fs-mul));color:var(--c-faint);letter-spacing:.3em;margin-bottom:10px">2026.06.10 · 事件终章</div>
-  <div style="font-family:var(--f-serif);font-weight:900;font-size:calc(clamp(28px,6vw,52px) * var(--fs-mul));color:var(--c-text);text-align:center;line-height:1.15;margin-bottom:6px">
-    清雨毁号事件<br><span style="color:var(--c-red)">终迎大结局</span>
-  </div>
-  <div style="width:32px;height:1px;background:var(--c-line2);margin:18px 0"></div>
-  <div style="font-size:calc(13px * var(--fs-mul));color:var(--c-dim);text-align:center;max-width:480px;line-height:1.85;margin-bottom:8px">
-    五月食伍于今日 <strong style="color:var(--c-text)">18:12</strong> 发布最终视频
-  </div>
-  <div style="font-size:calc(13px * var(--fs-mul));color:var(--c-dim);text-align:center;max-width:480px;line-height:1.85;margin-bottom:8px">
-    案件以<strong style="color:var(--c-red)">调解结案</strong>告终。三个月维权之路，标志着中国<strong style="color:var(--c-text)">虚拟财产保护</strong>领域一个里程碑事件的正式收官。
-  </div>
-  <div style="font-size:calc(12px * var(--fs-mul));color:var(--c-faint);text-align:center;max-width:460px;line-height:1.7;margin-bottom:28px">
-    "这是司法现状下我能追求的最好的结果了。"<br>— 五月食伍
-  </div>
-  <button id="splash-enter" style="padding:13px 42px;background:var(--c-red);color:#fff;border:none;font-family:var(--f-mono);font-size:calc(12px * var(--fs-mul));letter-spacing:.15em;cursor:pointer;border-radius:var(--r);transition:background .2s"
-    onmouseover="this.style.background='#ff3838'" onmouseout="this.style.background='var(--c-red)'">
-    进入档案 →
+<div id="splash" style="position:fixed;inset:0;z-index:99999;background:var(--c-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;overflow:hidden;transition:opacity .6s,visibility .6s,background-color .45s,color .45s">
+  <canvas id="splash-canvas" style="position:absolute;inset:0;pointer-events:none"></canvas>
+
+  <!-- 右上角主题切换 -->
+  <button id="splash-theme-btn" style="position:absolute;top:14px;right:16px;width:36px;height:36px;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.55;transition:opacity .2s" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.55'" aria-label="切换亮暗">
+    <div class="toggle__thumb"></div>
   </button>
-  <div style="margin-top:20px;font-family:var(--f-mono);font-size:calc(9px * var(--fs-mul));color:var(--c-faint);letter-spacing:.08em">⛓ 源码已上链永久存档 · Arweave</div>
+
+  <div style="position:relative;z-index:1;text-align:center;width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center">
+
+    <!-- 事件名（主要标识） -->
+    <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--c-faint);letter-spacing:.35em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px;width:100%">
+      <span style="flex:1;height:1px;background:linear-gradient(to right,transparent,var(--c-faint))"></span>
+      CASE FILE · BILIBILI
+      <span style="flex:1;height:1px;background:linear-gradient(to left,transparent,var(--c-faint))"></span>
+    </div>
+
+    <div style="font-family:'Noto Serif SC',serif;font-weight:900;font-size:clamp(26px,6vw,42px);color:var(--c-text);line-height:1.1;letter-spacing:-.01em;margin-bottom:14px">清雨Tpor毁号事件</div>
+
+    <!-- 徽章行 -->
+    <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:18px">
+      <span style="display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--c-red2);background:var(--c-red-a);color:var(--c-red)">
+        <span style="width:5px;height:5px;border-radius:50%;background:var(--c-red);flex-shrink:0;animation:blink 2.4s infinite"></span>
+        事件大结局 · 调解结案
+      </span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--c-amber2);background:var(--c-amber-a);color:var(--c-amber)">2026.06.10 正式收官</span>
+    </div>
+
+    <!-- 主角：庆祝结果 -->
+    <div style="font-family:'Noto Serif SC',serif;font-weight:900;font-size:clamp(52px,13vw,96px);color:var(--c-text);line-height:.85;letter-spacing:-.02em;margin-bottom:10px">正式</div>
+    <div style="font-family:'Noto Serif SC',serif;font-weight:900;font-size:clamp(52px,13vw,96px);color:var(--c-red);line-height:.85;letter-spacing:-.02em;margin-bottom:18px">收官</div>
+
+    <!-- 结案标注 -->
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--c-dim);letter-spacing:.18em;margin-bottom:22px;display:flex;align-items:center;gap:8px">
+      <span style="width:5px;height:5px;border-radius:50%;background:var(--c-red);flex-shrink:0;animation:blink 2.4s infinite"></span>
+      调解结案 · CASE CLOSED · 97天维权历时
+    </div>
+
+    <!-- 数据行 -->
+    <div style="display:flex;width:100%;border:1px solid var(--c-line);margin-bottom:20px">
+      <div style="flex:1;padding:12px 6px;border-right:1px solid var(--c-line)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:clamp(15px,4vw,22px);font-weight:700;color:var(--c-amber);line-height:1">46.4万</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--c-faint);letter-spacing:.1em;margin-top:5px">大结局播放</div>
+      </div>
+      <div style="flex:1;padding:12px 6px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:clamp(15px,4vw,22px);font-weight:700;color:var(--c-amber);line-height:1">2473万</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--c-faint);letter-spacing:.1em;margin-top:5px">合集总播放</div>
+      </div>
+    </div>
+
+    <!-- 引用 -->
+    <div style="border-left:2px solid var(--c-red);padding:10px 14px;text-align:left;width:100%;background:var(--c-red-a);margin-bottom:22px">
+      <div style="font-family:'Noto Sans SC',sans-serif;font-size:12px;color:var(--c-dim);line-height:1.8">"这是司法现状下我能追求的最好的结果了。"</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--c-faint);margin-top:7px;letter-spacing:.1em">— 五月食伍 · 2026.06.10 18:12 · BV1KKE96CE57</div>
+    </div>
+
+    <!-- 按钮 -->
+    <button id="splash-enter"
+      style="padding:14px 0;background:var(--c-red);color:#fff;border:none;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.22em;cursor:pointer;width:100%;max-width:300px;transition:opacity .2s"
+      onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">
+      进入完整档案 →
+    </button>
+
+    <div style="margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--c-faint);letter-spacing:.1em">
+      ESC 跳过 · 下次打开仍会显示
+    </div>
+  </div>
 </div>
 
 <!-- utils -->
@@ -91,6 +140,7 @@
     <span class="sbadge sbadge--red"><span class="nav__dot" style="flex-shrink:0"></span>事件大结局 · 调解结案</span>
     <span class="sbadge sbadge--amber">⚖ 2026.06.10 正式收官</span>
     <span class="sbadge sbadge--neutral">↻ 档案持续维护中</span>
+    <button onclick="window.showSplash()" class="sbadge sbadge--neutral" style="cursor:pointer;background:none;border-style:solid;font-family:inherit;font-size:inherit;letter-spacing:inherit;transition:color .2s,border-color .2s" onmouseover="this.style.borderColor='var(--c-dim)';this.style.color='var(--c-text)'" onmouseout="this.style.borderColor='';this.style.color=''">↺ 重放庆祝动画</button>
   </div>
 
   <div class="hero__title-block">
@@ -107,8 +157,8 @@
     <div class="stat"><span class="stat__n" data-count="30" data-suffix="秒">0秒</span><span class="stat__l">账号被摧毁用时</span></div>
     <div class="stat"><span class="stat__n">2月28日</span><span class="stat__l">舰长零点到期</span></div>
     <div class="stat"><span class="stat__n" data-count="1" data-suffix="亿+">0亿</span><span class="stat__l">游戏币损失（约）</span></div>
-    <div class="stat"><span class="stat__n" data-count="40" data-suffix="万">0万</span><span class="stat__l">清雨Tpor事前粉丝数</span></div>
-    <div class="stat"><span class="stat__n stat__n--red">永久封禁</span><span class="stat__l">B站最终处理</span></div>
+    <div class="stat"><span class="stat__n" data-count="97" data-suffix="天">0天</span><span class="stat__l">维权历时</span></div>
+    <div class="stat"><span class="stat__n stat__n--red">调解结案</span><span class="stat__l">2026.06.10 终结</span></div>
   </div>
 
   <div class="hero__banner ru" data-d="6">
@@ -1042,6 +1092,14 @@
     <div style="margin-top:16px;font-family:var(--f-mono);font-size:calc(10px * var(--fs-mul));color:var(--c-faint);line-height:1.8;max-width:480px">
       免责声明：本站内容均来源于公开报道、直播录像及当事人陈述，仅作事件记录用途，不构成任何法律意见或定性结论。本站与清雨Tpor、五月食伍、盼之App等任何当事方均无利益关联。如有内容错误或侵权，请通过联系页面告知，核实后将及时更正或删除。法律责任以最终司法认定为准。
     </div>
+    <div style="margin-top:16px">
+      <button onclick="window.showSplash&&window.showSplash()"
+        style="background:none;border:1px solid var(--c-line2);color:var(--c-faint);font-family:var(--f-mono);font-size:calc(10px * var(--fs-mul));letter-spacing:.1em;padding:6px 14px;cursor:pointer;transition:color .2s,border-color .2s"
+        onmouseover="this.style.borderColor='var(--c-red)';this.style.color='var(--c-red)'"
+        onmouseout="this.style.borderColor='var(--c-line2)';this.style.color='var(--c-faint)'">
+        ↺ 重放庆祝动画
+      </button>
+    </div>
   </div>
   <div>
     <div class="footer__domain">清雨Tpor.wtf</div>
@@ -1052,35 +1110,121 @@
 
 <script>
 (function(){
-  const splash = document.getElementById('splash');
-  const btn    = document.getElementById('splash-enter');
-  if (!splash || !btn) return;
+  const splash   = document.getElementById('splash');
+  const enterBtn = document.getElementById('splash-enter');
+  if (!splash || !enterBtn) return;
 
-  const key = 'splash-seen-' + (document.documentElement.classList.contains('light') ? 'light' : 'dark');
+  const KEY = 'splash-seen';
+  let stopFn = null, live = false;
 
-  function dismiss() {
+  /* ── 烟花 ── */
+  function runConfetti() {
+    const canvas = document.getElementById('splash-canvas');
+    if (!canvas) return null;
+    const ctx = canvas.getContext('2d');
+    function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+    resize();
+    const onResize = () => resize();
+    window.addEventListener('resize', onResize, {passive:true});
+
+    const C = ['#e03030','#c01818','#e8a020','#c07010','#ff6060','#e04040','#ffc107','#e09010','#ff8040','#d04020'];
+    const ps = Array.from({length:200}, (_,i) => ({
+      x: Math.random()*innerWidth,
+      y: -Math.random()*innerHeight*.7 - 10,
+      w: Math.random()*10+5, h: Math.random()*5+3,
+      c: C[i%C.length],
+      vx: (Math.random()-.5)*3.2, vy: Math.random()*3+1.5,
+      a: Math.random()*Math.PI*2, spin: (Math.random()-.5)*.14,
+      wob: Math.random()*Math.PI*2, wobS: Math.random()*.05+.02,
+      dot: i%5===0,
+    }));
+
+    let stopped = false, fade = 1;
+    (function frame(){
+      if (stopped){ fade = Math.max(0, fade-.08); if(!fade){window.removeEventListener('resize',onResize);return;} }
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ps.forEach(p=>{
+        p.wob+=p.wobS; p.x+=p.vx+Math.sin(p.wob)*1.5; p.y+=p.vy; p.a+=p.spin;
+        if(p.y>canvas.height+20){ p.y=-20; p.x=Math.random()*canvas.width; }
+        ctx.save(); ctx.globalAlpha=fade; ctx.fillStyle=p.c;
+        ctx.translate(p.x,p.y); ctx.rotate(p.a);
+        if(p.dot){ ctx.beginPath(); ctx.arc(0,0,p.h/2,0,Math.PI*2); ctx.fill(); }
+        else { ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); }
+        ctx.restore();
+      });
+      requestAnimationFrame(frame);
+    })();
+    return ()=>{ stopped=true; };
+  }
+
+  /* ── 显示 ── */
+  function doShow(){
+    live = true;
+    splash.style.opacity  = '1';
+    splash.style.visibility = 'visible';
+    splash.style.pointerEvents = 'auto';
+    // 重建 canvas（重播时可能已被移除）
+    if (!document.getElementById('splash-canvas')) {
+      const c = document.createElement('canvas');
+      c.id = 'splash-canvas';
+      c.style.cssText = 'position:absolute;inset:0;pointer-events:none';
+      splash.insertBefore(c, splash.firstChild);
+    }
+    stopFn = runConfetti();
+  }
+
+  /* ── 关闭 ── */
+  function dismiss(){
+    if (!live) return;
+    live = false;
+    if (stopFn){ stopFn(); stopFn = null; }
     splash.style.opacity = '0';
     splash.style.visibility = 'hidden';
-    try { sessionStorage.setItem(key, '1'); } catch(e) {}
-    // trigger loader + hero-ready after splash leaves
-    setTimeout(() => {
-      // loader will run naturally; if loader already finished, hero-ready is safe to add
-      const hero = document.querySelector('.hero');
-      if (hero) hero.classList.add('hero-ready');
-    }, 400);
+    splash.style.pointerEvents = 'none';
+    try { sessionStorage.setItem(KEY,'1'); } catch(e){}
   }
 
-  // Show splash every page load unless sessionStorage says skip
-  if (sessionStorage.getItem(key)) {
-    splash.remove();
-    return;
+  /* ── 全局 API：供「重放」按钮调用 ── */
+  window.showSplash = function(){
+    try { sessionStorage.removeItem(KEY); } catch(e){}
+    doShow();
+  };
+
+  /* ── 初始化 ── */
+  if (sessionStorage.getItem(KEY)){
+    splash.style.opacity = '0';
+    splash.style.visibility = 'hidden';
+    splash.style.pointerEvents = 'none';
+  } else {
+    doShow();
   }
 
-  btn.addEventListener('click', dismiss);
+  enterBtn.addEventListener('click', dismiss);
+  document.addEventListener('keydown', e => { if(e.key==='Escape') dismiss(); });
 
-  // Also dismiss on Escape key
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && splash.style.visibility !== 'hidden') dismiss();
+  /* ── Splash 主题切换 ── */
+  const splashThemeBtn = document.getElementById('splash-theme-btn');
+  let themeChanging = false;
+  splashThemeBtn && splashThemeBtn.addEventListener('click', (e) => {
+    if (themeChanging) return;
+    themeChanging = true;
+    const html = document.documentElement;
+    html.style.setProperty('--click-x', e.clientX + 'px');
+    html.style.setProperty('--click-y', e.clientY + 'px');
+    const update = () => {
+      html.classList.toggle('light');
+      try { localStorage.setItem('theme', html.classList.contains('light') ? 'light' : 'dark'); } catch(_){}
+    };
+    if (document.startViewTransition) {
+      html.classList.add('disable-transitions');
+      const vt = document.startViewTransition(update);
+      vt.ready.then(() => html.classList.remove('disable-transitions'))
+              .catch(() => html.classList.remove('disable-transitions'));
+      vt.finished.finally(() => { themeChanging = false; });
+    } else {
+      update();
+      themeChanging = false;
+    }
   });
 })();
 </script>
@@ -1089,7 +1233,6 @@
 <script src="js/reveal.js"></script>
 <script src="js/counters.js"></script>
 <script src="js/interactions.js"></script>
-<script src="js/confetti.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"a56ff5e1ff5c4d97a969083330ffa7a3","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>

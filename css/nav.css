@@ -131,18 +131,18 @@
 .toggle {
   width: 36px; height: 36px;
   background: transparent;
-  border: 1px solid var(--c-line2);
+  border: none;
   border-radius: 50%;
   position: relative;
   overflow: hidden;
-  transition: var(--theme-t), box-shadow .3s;
+  transition: var(--theme-t);
   flex-shrink: 0;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.toggle:hover { box-shadow: 0 0 12px var(--c-red-a); }
+.toggle:hover .toggle__thumb { opacity: .65; }
 .toggle__thumb {
   width: 18px; height: 18px;
   border-radius: 50%;

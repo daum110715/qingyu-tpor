@@ -61,7 +61,7 @@
   }
 
   function defaultSize() {
-    return window.matchMedia('(orientation: landscape) and (max-width: 900px)').matches
+    return window.matchMedia('(orientation: landscape)').matches
       ? 'medium' : 'small';
   }
 
